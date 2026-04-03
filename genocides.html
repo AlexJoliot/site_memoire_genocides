@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les génocides de l'Histoire — Le Jardin des Souvenirs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981; --primary-dark: #059669; --primary-light: #34d399;
+      --primary-glow: rgba(16,185,129,0.15); --sidebar-bg: #1e293b;
+      --bg: #f0f9f6; --bg-card: #ffffff; --bg-section: #e4f4ed;
+      --text: #0f1c18; --text-soft: #334e44; --muted: #6b8f80;
+      --shadow: 0 4px 20px rgba(5,150,105,0.08);
+      --shadow-lg: 0 12px 40px rgba(5,150,105,0.14);
+      --radius: 12px; --radius-lg: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: var(--sidebar-bg); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; box-shadow: 0 2px 20px rgba(0,0,0,0.25); border-bottom: 2px solid var(--primary-dark); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--primary-light); text-decoration: none; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { color: #e2e8f0; text-decoration: none; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; transition: all 0.2s; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .nav-links > li > a:hover, .nav-links > li > a.active { color: var(--primary-light); background: var(--primary-glow); }
+    .arrow { font-size: 10px; opacity: 0.6; transition: transform 0.25s; display: inline-block; }
+    .has-dropdown:hover .arrow { transform: rotate(180deg); }
+    .dropdown { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: var(--sidebar-bg); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius); padding: 6px; min-width: 220px; box-shadow: 0 16px 40px rgba(0,0,0,0.45); z-index: 300; animation: dropIn 0.18s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .has-dropdown:hover .dropdown { display: block; }
+    .dropdown li { list-style: none; }
+    .dropdown a { display: block; padding: 10px 14px; color: rgba(226,232,240,0.75); text-decoration: none; font-size: 13.5px; border-radius: 8px; transition: all 0.15s; }
+    .dropdown a:hover { background: var(--primary-glow); color: var(--primary-light); transform: translateX(3px); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 36px; height: 36px; gap: 5px; background: none; border: none; cursor: pointer; border-radius: 8px; padding: 6px; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: #e2e8f0; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    footer { background: var(--sidebar-bg); color: rgba(226,232,240,0.45); padding: 56px 48px; text-align: center; border-top: 2px solid var(--primary-dark); }
+    footer .fb { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--primary-light); margin-bottom: 10px; }
+    footer p { font-size: 13.5px; line-height: 1.8; }
+    footer a { color: var(--primary-light); text-decoration: none; }
+    .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade.in { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--sidebar-bg); flex-direction: column; align-items: stretch; padding: 16px 16px 24px; border-top: 1px solid rgba(16,185,129,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); gap: 4px; max-height: calc(100vh - 64px); overflow-y: auto; z-index: 199; }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a { padding: 12px 16px; font-size: 15px; }
+      .dropdown { display: none !important; position: static; box-shadow: none; border: none; background: rgba(16,185,129,0.05); border-radius: 8px; margin: 4px 0 4px 8px; animation: none; }
+      .has-dropdown.mob-open .dropdown { display: block !important; }
+    }
+
+    /* PAGE SPECIFIC */
+    .page-hero { padding: 130px 48px 72px; background: linear-gradient(135deg, #0a1f14, var(--sidebar-bg)); text-align: center; }
+    .page-hero .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--primary); margin-bottom: 18px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 72px); font-weight: 300; color: #e8f5f0; line-height: 1.1; }
+    .page-hero h1 em { font-style: italic; color: var(--primary-light); }
+    .page-hero p { color: rgba(232,245,240,0.5); font-size: 17px; font-weight: 300; margin-top: 18px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    /* TABS */
+    .tabs-wrapper { background: var(--bg-card); border-bottom: 2px solid var(--bg-section); position: sticky; top: 64px; z-index: 50; }
+    .tabs { max-width: 1100px; margin: 0 auto; display: flex; padding: 0 40px; overflow-x: auto; }
+    .tab-btn { padding: 18px 22px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--muted); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; transition: all 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 8px; margin-bottom: -2px; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); font-weight: 500; }
+    .tab-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-a { background: #e05a3a; } .dot-s { background: var(--primary-dark); } .dot-h { background: #c47a30; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 64px 40px; }
+    .genocide-section { display: none; }
+    .genocide-section.active { display: block; }
+
+    .genocide-header { display: grid; grid-template-columns: 1fr 320px; gap: 56px; margin-bottom: 56px; align-items: start; }
+    .geo-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; }
+    .geo-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 58px); font-weight: 300; line-height: 1.1; margin-bottom: 18px; }
+    .geo-intro { font-size: 15.5px; color: var(--text-soft); font-weight: 300; line-height: 1.8; }
+
+    .stat-box { background: var(--sidebar-bg); border-radius: var(--radius-lg); padding: 30px; }
+    .stat-box h3 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 18px; }
+    .stat-item { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .stat-item:last-child { border-bottom: none; }
+    .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--primary-light); line-height: 1.2; }
+    .stat-lbl { font-size: 12px; color: rgba(226,232,240,0.45); margin-top: 3px; font-weight: 300; }
+
+    .content-sections { display: grid; gap: 2px; }
+    .cb { background: var(--bg-card); overflow: hidden; }
+    .cb:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .cb:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .cb-head { padding: 22px 28px; display: flex; align-items: center; gap: 16px; cursor: pointer; user-select: none; transition: background 0.2s; border-left: 3px solid transparent; }
+    .cb-head:hover { background: var(--bg-section); border-left-color: var(--primary); }
+    .cb-head.open { border-left-color: var(--primary); background: var(--bg-section); }
+    .cb-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--primary); opacity: 0.35; width: 44px; line-height: 1; flex-shrink: 0; }
+    .cb-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 400; flex: 1; }
+    .cb-arr { color: var(--muted); transition: transform 0.3s; font-size: 16px; }
+    .cb-head.open .cb-arr { transform: rotate(180deg); }
+    .cb-body { padding: 0 28px 0 88px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
+    .cb-body.open { max-height: 2000px; padding: 0 28px 28px 88px; }
+    .cb-body p { font-size: 15px; color: var(--text-soft); font-weight: 300; margin-bottom: 14px; line-height: 1.8; }
+
+    .timeline { list-style: none; }
+    .ti { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--bg-section); }
+    .ti:last-child { border-bottom: none; }
+    .ti-date { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: var(--primary-dark); padding-top: 2px; }
+    .ti-event { font-size: 14.5px; color: var(--text-soft); font-weight: 300; line-height: 1.7; }
+    .ti-event strong { color: var(--text); font-weight: 500; }
+
+    .note-ok { margin-top: 16px; padding: 16px 20px; background: var(--bg-section); border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; }
+    .note-ok p { color: var(--primary-dark) !important; font-weight: 400 !important; margin-bottom: 0 !important; font-size: 14px !important; }
+    .note-warn { background: #fff8ec; border-left-color: #c47a30; }
+    .note-warn p { color: #7a4a1a !important; }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 110px 24px 56px; }
+      main { padding: 40px 20px; }
+      .tabs { padding: 0 16px; }
+      .genocide-header { grid-template-columns: 1fr; gap: 28px; }
+      .cb-body { padding: 0 16px 0 16px; }
+      .cb-body.open { padding: 0 16px 20px 16px; }
+      .cb-num { display: none; }
+      .ti { grid-template-columns: 90px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🌿 Le Jardin des Souvenirs</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li class="has-dropdown">
+      <a href="genocides.html" class="active dropdown-toggle">Les génocides <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="genocides.html">Tous les genocides</a></li>
+        <li><a href="#armenian" onclick="showTab('armenian',null)">Genocide armenien</a></li>
+        <li><a href="#shoah" onclick="showTab('shoah',null)">La Shoah</a></li>
+        <li><a href="#herero" onclick="showTab('herero',null)">Herero et Namas</a></li>
+      </ul>
+    </li>
+    <li><a href="travaux.html">Travaux des élèves</a></li>
+    <li class="has-dropdown">
+      <a href="actuels.html" class="dropdown-toggle">Génocides actuels <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="actuels.html#darfour">Darfour</a></li>
+        <li><a href="actuels.html#ouighours">Ouïghours</a></li>
+        <li><a href="actuels.html#rohingyas">Rohingyas</a></li>
+        <li><a href="actuels.html#yezidis">Yézidis</a></li>
+      </ul>
+    </li>
+    <li><a href="apropos.html">À propos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Mémoire & Histoire</p>
+  <h1>Les génocides<br>de <em>l'Histoire</em></h1>
+  <p>Une étude des principaux génocides du XXe siècle : leurs causes, leur déroulement et leur reconnaissance.</p>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-armenian" onclick="showTab('armenian',this)"><span class="tab-dot dot-a"></span>Génocide arménien</button>
+    <button class="tab-btn" id="tab-shoah" onclick="showTab('shoah',this)"><span class="tab-dot dot-s"></span>La Shoah</button>
+    <button class="tab-btn" id="tab-herero" onclick="showTab('herero',this)"><span class="tab-dot dot-h"></span>Herero &amp; Namas</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ARMÉNIEN -->
+  <div class="genocide-section active" id="armenian">
+    <div class="genocide-header">
+      <div>
+        <p class="geo-label">1915 — 1918 · Empire ottoman</p>
+        <h2 class="geo-title">Le Génocide arménien</h2>
+        <p class="geo-intro">Le génocide arménien s'inscrit dans le contexte de la Première Guerre mondiale, marqué par l'affaiblissement de l'Empire ottoman et la montée d'un nationalisme turc radical. Les Arméniens, population chrétienne, furent désignés comme boucs émissaires des défaites militaires ottomanes et persécutés de manière systématique et organisée.</p>
+      </div>
+      <div class="stat-box">
+        <h3>Bilan humain</h3>
+        <div class="stat-item"><div class="stat-val">1 à 1,5 million</div><div class="stat-lbl">Arméniens tués ou disparus</div></div>
+        <div class="stat-item"><div class="stat-val">1915 – 1918</div><div class="stat-lbl">Période principale</div></div>
+        <div class="stat-item"><div class="stat-val">Centaines de milliers</div><div class="stat-lbl">Personnes déplacées de force</div></div>
+      </div>
+    </div>
+    <div class="content-sections">
+      <div class="cb">
+        <div class="cb-head open" onclick="toggleBlock(this)"><div class="cb-num">1</div><div class="cb-title">Causes principales — contexte et facteurs</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body open">
+          <p>Le génocide arménien s'inscrit dans le contexte de la Grande Guerre, une période de violence et de remises en question qui touche l'ensemble des pays européens. L'affaiblissement de l'Empire ottoman et la montée d'un nationalisme turc radical en constituent la toile de fond.</p>
+          <p>À cette époque, l'Empire ottoman subit une sévère défaite militaire face à la Russie, engendrant une frustration profonde. Les autorités ottomanes désignent alors les populations chrétiennes arméniennes comme responsables de cette défaite, les accusant d'avoir fourni des renseignements à l'ennemi russe. Ils sont présentés comme des traîtres nationaux et une menace pour la sécurité intérieure du pays.</p>
+          <p>Par ailleurs, des rivalités agraires liées à des déséquilibres fonciers alimentent les tensions sociales et économiques. L'instrumentalisation de ces griefs a servi à attiser la haine envers les Arméniens et à fournir un prétexte à l'extermination systématique qui s'ensuivit.</p>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">2</div><div class="cb-title">Déroulé chronologique</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <ul class="timeline">
+            <li class="ti"><div class="ti-date">Avril 1915</div><div class="ti-event"><strong>Début du processus génocidaire.</strong> 200 à 250 intellectuels arméniens sont arrêtés et déportés à Constantinople (actuel Istanbul).</div></li>
+            <li class="ti"><div class="ti-date">Mai 1915</div><div class="ti-event"><strong>Promulgation officielle.</strong> Une loi autorise la déportation massive des Arméniens hors des zones frontalières. Méthodes : pillages, exécutions, viols et famines organisées.</div></li>
+            <li class="ti"><div class="ti-date">Prtps.–Aut. 1915</div><div class="ti-event"><strong>Les « Marches de la mort ».</strong> Éliminations préméditées et systématiques par la faim et le froid lors des déportations. Des enfants sont convertis de force à l'islam.</div></li>
+            <li class="ti"><div class="ti-date">1917 – 1922</div><div class="ti-event">Persistance des violences. Effondrement de l'Empire ottoman et guerre turco-grecque.</div></li>
+            <li class="ti"><div class="ti-date">1919 – 1920</div><div class="ti-event"><strong>Procès d'Istanbul.</strong> Tribunaux militaires condamnant plusieurs responsables. Mais fuite de Talât, Enver, Djémal, et portée politique des procès progressivement vidée.</div></li>
+            <li class="ti"><div class="ti-date">1920 – 1922</div><div class="ti-event"><strong>Opération Némésis.</strong> Campagne secrète de la Fédération Révolutionnaire Arménienne (ARF) visant à assassiner les responsables ottomans en fuite.</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">3</div><div class="cb-title">Bilan humain</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <p>Entre 1 et 1,5 million d'Arméniens furent tués ou périrent à la suite des déportations entre 1915 et 1918. Des centaines de milliers furent déplacés de force, spoliés de leurs biens et contraints à se convertir à l'islam.</p>
+          <p><strong>Conséquences durables :</strong> constitution d'une diaspora arménienne dispersée dans le monde, perte communautaire profonde et appauvrissement culturel irréparable.</p>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">4</div><div class="cb-title">Qualification juridique et historique</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <p>De nombreux historiens qualifient ces événements de <strong>génocide</strong>, fondé sur la volonté de détruire et d'anéantir le groupe arménien. Cette qualification s'appuie sur les décapitations des élites intellectuelles, les déportations massives et les massacres planifiés.</p>
+          <div class="note-ok"><p>Plusieurs pays et institutions ont officiellement reconnu le génocide arménien : l'Assemblée nationale française, le Parlement européen, et de nombreux autres États.</p></div>
+          <div class="note-warn" style="margin-top:10px;padding:16px 20px;background:#fff8ec;border-left:3px solid #c47a30;border-radius:0 8px 8px 0;"><p style="color:#7a4a1a;font-size:14px;margin:0;"><strong>Position de la Turquie :</strong> La Turquie reconnaît l'existence de « souffrances » mais rejette la notion d'extermination systématique et organisée d'un peuple entier.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOAH -->
+  <div class="genocide-section" id="shoah">
+    <div class="genocide-header">
+      <div>
+        <p class="geo-label">1941 — 1945 · Europe nazie</p>
+        <h2 class="geo-title">La Shoah</h2>
+        <p class="geo-intro">La Shoah est l'extermination systématique et industrielle de six millions de Juifs d'Europe par le régime nazi d'Adolf Hitler. Elle constitue l'un des crimes les plus documentés de l'Histoire moderne, et demeure la référence fondatrice du droit international relatif aux génocides.</p>
+      </div>
+      <div class="stat-box">
+        <h3>Bilan humain</h3>
+        <div class="stat-item"><div class="stat-val">6 millions</div><div class="stat-lbl">Juifs assassinés (1941–1945)</div></div>
+        <div class="stat-item"><div class="stat-val">1933 – 1945</div><div class="stat-lbl">Période des persécutions nazies</div></div>
+        <div class="stat-item"><div class="stat-val">Des millions</div><div class="stat-lbl">D'autres victimes (Roms, opposants…)</div></div>
+      </div>
+    </div>
+    <div class="content-sections">
+      <div class="cb">
+        <div class="cb-head open" onclick="toggleBlock(this)"><div class="cb-num">1</div><div class="cb-title">Causes principales — contexte et facteurs</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body open">
+          <p>La Shoah s'inscrit dans le contexte de l'entre-deux-guerres et de la montée des régimes totalitaires en Europe, notamment avec l'arrivée au pouvoir du parti nazi en Allemagne en 1933, sous la direction d'Adolf Hitler. Après la défaite allemande lors de la Première Guerre mondiale, l'Allemagne traverse une grave crise économique, politique et sociale.</p>
+          <p>Le régime nazi développe une idéologie raciste et antisémite fondée sur la prétendue supériorité de la « race aryenne ». Les Juifs sont accusés d'être responsables des difficultés du pays et présentés comme une menace pour la société allemande.</p>
+          <p>Cette idéologie se traduit par une série de lois discriminatoires visant à exclure les Juifs de la vie sociale, notamment les Lois de Nuremberg adoptées en 1935. Avec l'expansion territoriale nazie, ces persécutions s'étendent à l'Europe entière et évoluent vers une politique d'extermination systématique.</p>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">2</div><div class="cb-title">Déroulé chronologique</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <ul class="timeline">
+            <li class="ti"><div class="ti-date">1933</div><div class="ti-event"><strong>Arrivée au pouvoir d'Adolf Hitler.</strong> Début des persécutions : exclusions professionnelles, violences et propagande antisémite.</div></li>
+            <li class="ti"><div class="ti-date">1935</div><div class="ti-event"><strong>Lois de Nuremberg.</strong> Les Juifs perdent leurs droits civiques et sont officiellement exclus de la communauté nationale allemande.</div></li>
+            <li class="ti"><div class="ti-date">9–10 nov. 1938</div><div class="ti-event"><strong>Nuit de Cristal.</strong> Synagogues et commerces juifs détruits dans toute l'Allemagne. Des milliers de Juifs sont arrêtés et envoyés dans des camps de concentration.</div></li>
+            <li class="ti"><div class="ti-date">1939 – 1941</div><div class="ti-event">Les Juifs sont enfermés dans des <strong>ghettos</strong> dans les territoires occupés d'Europe de l'Est.</div></li>
+            <li class="ti"><div class="ti-date">1941 – 1942</div><div class="ti-event">Fusillades de masse par les <strong>Einsatzgruppen</strong> et décision d'organiser l'extermination systématique lors de la <strong>Conférence de Wannsee</strong>.</div></li>
+            <li class="ti"><div class="ti-date">1942 – 1945</div><div class="ti-event"><strong>Déportations massives</strong> vers Auschwitz-Birkenau, Treblinka, Sobibor. Les victimes sont assassinées dans des chambres à gaz.</div></li>
+            <li class="ti"><div class="ti-date">1945</div><div class="ti-event"><strong>Libération des camps</strong> par les armées alliées et fin de la guerre en Europe.</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">3</div><div class="cb-title">Bilan humain</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <p>Environ <strong>6 millions de Juifs</strong> d'Europe furent assassinés entre 1941 et 1945. Des millions d'autres victimes furent également persécutées : les populations roms, les opposants politiques, les personnes handicapées et d'autres groupes considérés comme « indésirables ».</p>
+          <p><strong>Conséquences durables :</strong> destruction de nombreuses communautés juives d'Europe, traumatisme collectif et transformation profonde de la mémoire historique du XXe siècle.</p>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">4</div><div class="cb-title">Qualification juridique et historique</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <p>La Shoah est aujourd'hui <strong>universellement reconnue comme un génocide</strong>. Après la guerre, plusieurs responsables nazis furent jugés lors du <strong>Procès de Nuremberg</strong>, qui a posé les bases du droit international relatif aux crimes contre l'humanité.</p>
+          <div class="note-ok"><p>La mémoire de la Shoah est commémorée dans de nombreux pays et institutions internationales afin de préserver le souvenir des victimes et de prévenir la répétition de tels crimes.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERERO -->
+  <div class="genocide-section" id="herero">
+    <div class="genocide-header">
+      <div>
+        <p class="geo-label">1904 — 1908 · Afrique du Sud-Ouest allemande (Namibie)</p>
+        <h2 class="geo-title">Le Génocide des Herero et des Namas</h2>
+        <p class="geo-intro">Considéré comme le premier génocide du XXe siècle, il fut perpétré par l'Empire allemand dans sa colonie d'Afrique du Sud-Ouest. En réponse aux soulèvements des populations autochtones contre la confiscation de leurs terres, les autorités coloniales ordonnèrent leur extermination systématique.</p>
+      </div>
+      <div class="stat-box">
+        <h3>Bilan humain</h3>
+        <div class="stat-item"><div class="stat-val">~65 000 Herero</div><div class="stat-lbl">≈ 80 % de leur population</div></div>
+        <div class="stat-item"><div class="stat-val">~10 000 Namas</div><div class="stat-lbl">Tués entre 1904 et 1908</div></div>
+        <div class="stat-item"><div class="stat-val">1904 – 1908</div><div class="stat-lbl">Période du génocide</div></div>
+      </div>
+    </div>
+    <div class="content-sections">
+      <div class="cb">
+        <div class="cb-head open" onclick="toggleBlock(this)"><div class="cb-num">1</div><div class="cb-title">Causes principales — contexte et facteurs</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body open">
+          <p>Le génocide des Herero et des Namas s'inscrit dans le contexte de la colonisation européenne en Afrique à la fin du XIXe siècle. L'Empire allemand établit une colonie en Afrique australe appelée Afrique du Sud-Ouest allemande, correspondant aujourd'hui à la Namibie.</p>
+          <p>Les colons allemands s'approprient progressivement les terres et le bétail des populations locales. Cette confiscation provoque de fortes tensions économiques et sociales. Face aux abus et à la perte de leurs terres, les Herero se révoltent en 1904. Les autorités coloniales répondent par une répression d'une extrême violence.</p>
+          <p>Le général allemand Lothar von Trotha ordonne une politique d'extermination visant à éliminer les populations Herero et Nama, considérées comme un obstacle à la colonisation.</p>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">2</div><div class="cb-title">Déroulé chronologique</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <ul class="timeline">
+            <li class="ti"><div class="ti-date">1904</div><div class="ti-event"><strong>Révolte des Herero</strong> contre la domination coloniale allemande dans l'Afrique du Sud-Ouest allemande.</div></li>
+            <li class="ti"><div class="ti-date">Août 1904</div><div class="ti-event"><strong>Bataille de Waterberg.</strong> Les troupes allemandes encerclent les combattants Herero et repoussent les survivants vers le désert du Kalahari.</div></li>
+            <li class="ti"><div class="ti-date">Oct. 1904</div><div class="ti-event">Le général <strong>Lothar von Trotha publie un ordre d'extermination</strong> : les Herero doivent être expulsés ou tués s'ils restent sur le territoire.</div></li>
+            <li class="ti"><div class="ti-date">1904 – 1905</div><div class="ti-event">Des milliers de Herero meurent de faim et de soif dans le désert, d'autres sont capturés et envoyés dans des <strong>camps de concentration</strong>.</div></li>
+            <li class="ti"><div class="ti-date">1905 – 1908</div><div class="ti-event">Les <strong>Namas</strong> se révoltent à leur tour mais subissent également une répression violente et des déportations vers des camps de travail forcé.</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">3</div><div class="cb-title">Bilan humain</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <p>Environ <strong>65 000 Herero</strong> (≈ 80 % de leur population) et <strong>10 000 Namas</strong> furent tués entre 1904 et 1908. De nombreux survivants furent enfermés dans des camps de concentration, soumis au travail forcé dans des conditions extrêmes.</p>
+          <p><strong>Conséquences durables :</strong> destruction d'une grande partie des sociétés Herero et Nama, perte massive de terres ancestrales et traumatismes persistants pour les communautés concernées.</p>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cb-head" onclick="toggleBlock(this)"><div class="cb-num">4</div><div class="cb-title">Qualification juridique et historique</div><div class="cb-arr">▾</div></div>
+        <div class="cb-body">
+          <p>De nombreux historiens considèrent ces événements comme le <strong>premier génocide du XXe siècle</strong>, en raison de la volonté explicite d'exterminer des populations entières.</p>
+          <div class="note-ok"><p>En <strong>2021</strong>, l'Allemagne a officiellement reconnu les massacres des Herero et des Namas comme un génocide et a annoncé des programmes d'aide et de coopération avec la Namibie.</p></div>
+          <div class="note-warn" style="margin-top:10px;padding:16px 20px;background:#fff8ec;border-left:3px solid #c47a30;border-radius:0 8px 8px 0;"><p style="color:#7a4a1a;font-size:14px;margin:0;">Certaines communautés Herero et Nama estiment cependant que les réparations proposées restent insuffisantes et continuent de réclamer une reconnaissance et des compensations plus importantes.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p class="fb">🌿 Le Jardin des Souvenirs</p>
+  <p>Lycée de Marseilleveyre · Enseignement Moral et Civique<br>
+  <a href="index.html">Accueil</a> · <a href="travaux.html">Travaux des élèves</a> · <a href="actuels.html">Génocides actuels</a> · <a href="apropos.html">À propos</a></p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
+  document.querySelectorAll('.has-dropdown .dropdown-toggle').forEach(a => {
+    a.addEventListener('click', e => { if (window.innerWidth <= 900) { e.preventDefault(); a.closest('.has-dropdown').classList.toggle('mob-open'); } });
+  });
+  function showTab(id, btn) {
+    document.querySelectorAll('.genocide-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tb = btn || document.getElementById('tab-' + id);
+    if (tb) tb.classList.add('active');
+    const firstHead = document.getElementById(id).querySelector('.cb-head');
+    if (firstHead && !firstHead.classList.contains('open')) toggleBlock(firstHead);
+    window.scrollTo({ top: 64, behavior: 'smooth' });
+  }
+  function toggleBlock(header) { header.classList.toggle('open'); header.nextElementSibling.classList.toggle('open'); }
+  // Handle hash on load
+  const hash = location.hash.replace('#','');
+  if (['armenian','shoah','herero'].includes(hash)) showTab(hash, null);
+</script>
+</body>
+</html>

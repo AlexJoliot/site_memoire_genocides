@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travaux des élèves — Le Jardin des Souvenirs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981; --primary-dark: #059669; --primary-light: #34d399;
+      --primary-glow: rgba(16,185,129,0.15); --sidebar-bg: #1e293b;
+      --bg: #f0f9f6; --bg-card: #ffffff; --bg-section: #e4f4ed;
+      --text: #0f1c18; --text-soft: #334e44; --muted: #6b8f80;
+      --shadow: 0 4px 20px rgba(5,150,105,0.08); --shadow-lg: 0 12px 40px rgba(5,150,105,0.16);
+      --radius: 12px; --radius-lg: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: var(--sidebar-bg); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; box-shadow: 0 2px 20px rgba(0,0,0,0.25); border-bottom: 2px solid var(--primary-dark); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--primary-light); text-decoration: none; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { color: #e2e8f0; text-decoration: none; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; transition: all 0.2s; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .nav-links > li > a:hover, .nav-links > li > a.active { color: var(--primary-light); background: var(--primary-glow); }
+    .arrow { font-size: 10px; opacity: 0.6; transition: transform 0.25s; display: inline-block; }
+    .has-dropdown:hover .arrow { transform: rotate(180deg); }
+    .dropdown { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: var(--sidebar-bg); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius); padding: 6px; min-width: 220px; box-shadow: 0 16px 40px rgba(0,0,0,0.45); z-index: 300; animation: dropIn 0.18s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .has-dropdown:hover .dropdown { display: block; }
+    .dropdown li { list-style: none; }
+    .dropdown a { display: block; padding: 10px 14px; color: rgba(226,232,240,0.75); text-decoration: none; font-size: 13.5px; border-radius: 8px; transition: all 0.15s; }
+    .dropdown a:hover { background: var(--primary-glow); color: var(--primary-light); transform: translateX(3px); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 36px; height: 36px; gap: 5px; background: none; border: none; cursor: pointer; border-radius: 8px; padding: 6px; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: #e2e8f0; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    footer { background: var(--sidebar-bg); color: rgba(226,232,240,0.45); padding: 56px 48px; text-align: center; border-top: 2px solid var(--primary-dark); }
+    footer .fb { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--primary-light); margin-bottom: 10px; }
+    footer p { font-size: 13.5px; line-height: 1.8; }
+    footer a { color: var(--primary-light); text-decoration: none; }
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--sidebar-bg); flex-direction: column; align-items: stretch; padding: 16px 16px 24px; border-top: 1px solid rgba(16,185,129,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); gap: 4px; max-height: calc(100vh - 64px); overflow-y: auto; z-index: 199; }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a { padding: 12px 16px; font-size: 15px; }
+      .dropdown { display: none !important; position: static; box-shadow: none; border: none; background: rgba(16,185,129,0.05); border-radius: 8px; margin: 4px 0 4px 8px; animation: none; }
+      .has-dropdown.mob-open .dropdown { display: block !important; }
+    }
+
+    .page-hero { padding: 130px 48px 72px; background: linear-gradient(135deg, #0a2a18, #0f3320 40%, var(--sidebar-bg)); text-align: center; }
+    .page-hero .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--primary-light); margin-bottom: 18px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 72px); font-weight: 300; color: #e8f5f0; line-height: 1.1; }
+    .page-hero h1 em { font-style: italic; color: var(--primary-light); }
+    .page-hero p { color: rgba(232,245,240,0.55); font-size: 17px; font-weight: 300; margin-top: 18px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 64px 40px; }
+
+    .intro-block { background: var(--bg-card); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 48px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .intro-block h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; margin-bottom: 14px; }
+    .intro-block p { font-size: 15px; color: var(--text-soft); font-weight: 300; line-height: 1.8; }
+    .upload-notice { background: var(--bg-section); border-radius: var(--radius); padding: 30px; border: 2px dashed rgba(16,185,129,0.3); text-align: center; }
+    .upload-notice .icon { font-size: 44px; margin-bottom: 14px; }
+    .upload-notice h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 8px; color: var(--primary-dark); }
+    .upload-notice p { font-size: 13px; color: var(--muted); }
+    .upload-notice code { background: rgba(16,185,129,0.12); color: var(--primary-dark); padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; align-items: center; }
+    .filter-label { font-size: 11.5px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-right: 6px; }
+    .filter-btn { padding: 7px 16px; border-radius: 20px; border: 1px solid rgba(16,185,129,0.25); background: var(--bg-card); font-size: 13.5px; color: var(--text-soft); cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+    .gallery { columns: 3; column-gap: 18px; margin-bottom: 64px; }
+    .gi { break-inside: avoid; margin-bottom: 18px; border-radius: var(--radius); overflow: hidden; background: var(--bg-card); box-shadow: var(--shadow); transition: all 0.3s; cursor: pointer; }
+    .gi:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .gi img { width: 100%; display: block; }
+    .gi-info { padding: 14px 18px; }
+    .gi-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; margin-bottom: 3px; }
+    .gi-info p { font-size: 12px; color: var(--muted); }
+    .gtag { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 500; margin-top: 7px; }
+    .ta { background: #fef0e8; color: #c05030; }
+    .ts { background: #e4f4ed; color: var(--primary-dark); }
+    .th { background: #fff4e0; color: #a0640a; }
+    .tg { background: #f0f9f6; color: var(--primary-dark); }
+    .tr { background: #fce8e6; color: #c0392b; }
+    .tb { background: #e8f0fe; color: #1a73e8; }
+    .tp { background: #fce4ec; color: #c2185b; }
+    .tc { background: #f3e5f5; color: #7b1fa2; }
+    .ta2 { background: #eceff1; color: #546e7a; }
+
+    .ph { break-inside: avoid; margin-bottom: 18px; border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow); overflow: hidden; }
+    .ph-img { width: 100%; display: flex; align-items: center; justify-content: center; background: var(--bg-section); color: var(--muted); font-size: 13px; flex-direction: column; gap: 6px; }
+    .ph-img.tall { height: 280px; } .ph-img.med { height: 200px; } .ph-img.short { height: 160px; }
+    .ph-img span { font-size: 28px; } .ph-img p { font-size: 13px; }
+
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(15,28,24,0.94); align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; }
+    .lb-close { position: absolute; top: 24px; right: 32px; color: white; font-size: 28px; cursor: pointer; opacity: 0.6; transition: opacity 0.2s; background: none; border: none; }
+    .lb-close:hover { opacity: 1; }
+
+    @media (max-width: 900px) { main { padding: 40px 20px; } .gallery { columns: 2; } .intro-block { grid-template-columns: 1fr; } .page-hero { padding: 110px 24px 56px; } }
+    @media (max-width: 600px) { .gallery { columns: 1; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🌿 Le Jardin des Souvenirs</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li class="has-dropdown">
+      <a href="genocides.html" class="dropdown-toggle">Les génocides <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="genocides.html">Tous les genocides</a></li>
+        <li><a href="genocides.html#armenian">Genocide armenien</a></li>
+        <li><a href="genocides.html#shoah">La Shoah</a></li>
+        <li><a href="genocides.html#herero">Herero et Namas</a></li>
+      </ul>
+    </li>
+    <li><a href="travaux.html" class="active">Travaux des élèves</a></li>
+    <li class="has-dropdown">
+      <a href="actuels.html" class="dropdown-toggle">Genocides actuels <span class="arrow">&#9660;</span></a>
+      <ul class="dropdown">
+        <li><a href="actuels.html#darfour">Darfour</a></li>
+        <li><a href="actuels.html#ouighours">Ouïghours</a></li>
+        <li><a href="actuels.html#rohingyas">Rohingyas</a></li>
+        <li><a href="actuels.html#yezidis">Yézidis</a></li>
+      </ul>
+    </li>
+    <li><a href="apropos.html">À propos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Lycée de Marseilleveyre · Créations</p>
+  <h1>Travaux<br>des <em>élèves</em></h1>
+  <p>Les affiches et créations artistiques réalisées par les élèves dans le cadre du projet Jardin des Souvenirs.</p>
+</div>
+
+<main>
+  <div class="intro-block">
+    <div>
+      <h2>Les affiches du Jardin des Souvenirs</h2>
+      <p>Dans le cadre de ce projet pédagogique, les élèves du lycée de Marseilleveyre ont créé des affiches engagées sur les génocides de l'Histoire. Chaque affiche est le fruit d'un travail de recherche et de réflexion personnelle visant à transmettre un message mémoriel fort.</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filtrer :</span>
+    <button class="filter-btn active" onclick="filterGallery('all',this)">Tous</button>
+    <button class="filter-btn" onclick="filterGallery('shoah',this)">Shoah</button>
+    <button class="filter-btn" onclick="filterGallery('rwanda',this)">Rwanda</button>
+    <button class="filter-btn" onclick="filterGallery('armenian',this)">Génocide arménien</button>
+    <button class="filter-btn" onclick="filterGallery('herero',this)">Herero &amp; Namas</button>
+    <button class="filter-btn" onclick="filterGallery('bosnie',this)">Bosnie</button>
+    <button class="filter-btn" onclick="filterGallery('palestine',this)">Palestine</button>
+    <button class="filter-btn" onclick="filterGallery('canada',this)">Autochtones Canada</button>
+    <button class="filter-btn" onclick="filterGallery('art',this)">Art &amp; BD</button>
+    <button class="filter-btn" onclick="filterGallery('general',this)">Général</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <!-- SHOAH -->
+    <div class="gi" data-category="shoah">
+      <img src="affiches/Children during Holocaust.jpg" alt="Enfants pendant la Shoah">
+      <div class="gi-info"><h4>Children during Holocaust</h4><p>Projet pédagogique</p><span class="gtag ts">Shoah</span></div>
+    </div>
+    <div class="gi" data-category="shoah">
+      <img src="affiches/Shoah-Ghettos.jpg" alt="Ghettos de la Shoah">
+      <div class="gi-info"><h4>Shoah - Ghettos</h4><p>Projet pédagogique</p><span class="gtag ts">Shoah</span></div>
+    </div>
+    <div class="gi" data-category="shoah">
+      <img src="affiches/Maus-BD Genocide.jpg" alt="Maus - Bande dessinée sur la Shoah">
+      <div class="gi-info"><h4>Maus - BD Genocide</h4><p>Projet pédagogique</p><span class="gtag ts">Shoah</span></div>
+    </div>
+
+    <!-- RWANDA -->
+    <div class="gi" data-category="rwanda">
+      <img src="affiches/Genocide Rwanda.jpg" alt="Génocide au Rwanda">
+      <div class="gi-info"><h4>Génocide Rwanda</h4><p>Projet pédagogique</p><span class="gtag tr">Rwanda</span></div>
+    </div>
+    <div class="gi" data-category="rwanda">
+      <img src="affiches/Genocide des Tutsi.jpg" alt="Génocide des Tutsi">
+      <div class="gi-info"><h4>Génocide des Tutsi</h4><p>Projet pédagogique</p><span class="gtag tr">Rwanda</span></div>
+    </div>
+    <div class="gi" data-category="rwanda">
+      <img src="affiches/Maus-BD Genocide 2.jpg" alt="Maus - Bande dessinée sur le Rwanda">
+      <div class="gi-info"><h4>Maus - BD Genocide 2</h4><p>Projet pédagogique</p><span class="gtag tr">Rwanda</span></div>
+    </div>
+
+    <!-- BOSNIE -->
+    <div class="gi" data-category="bosnie">
+      <img src="affiches/Genocide Srebrenica.jpg" alt="Génocide de Srebrenica">
+      <div class="gi-info"><h4>Génocide de Srebrenica</h4><p>Projet pédagogique</p><span class="gtag tb">Bosnie</span></div>
+    </div>
+
+    <!-- PALESTINE -->
+    <div class="gi" data-category="palestine">
+      <img src="affiches/Genocide Palestine.jpg" alt="Génocide en Palestine">
+      <div class="gi-info"><h4>Génocide Palestine</h4><p>Projet pédagogique</p><span class="gtag tp">Palestine</span></div>
+    </div>
+
+    <!-- CANADA - AUTOCHTONES -->
+    <div class="gi" data-category="canada">
+      <img src="affiches/Genocide natifs Canada.jpg" alt="Génocide des autochtones au Canada">
+      <div class="gi-info"><h4>Génocide Autochtones Canada</h4><p>Projet pédagogique</p><span class="gtag tc">Autochtones Canada</span></div>
+    </div>
+
+    <!-- ART & BD -->
+    <div class="gi" data-category="art">
+      <img src="affiches/Les hommes Debouts(Bruce Clarke).jpg" alt="Les hommes debouts - Bruce Clarke">
+      <div class="gi-info"><h4>Les Hommes Debouts</h4><p>Bruce Clarke</p><span class="gtag ta2">Art &amp; BD</span></div>
+    </div>
+    <div class="gi" data-category="art">
+      <img src="affiches/Les hommes Debouts 2(Bruce Clarke).jpg" alt="Les hommes debouts 2 - Bruce Clarke">
+      <div class="gi-info"><h4>Les Hommes Debouts 2</h4><p>Bruce Clarke</p><span class="gtag ta2">Art &amp; BD</span></div>
+    </div>
+
+    <!-- GÉNÉRAL / RDC -->
+    <div class="gi" data-category="general">
+      <img src="affiches/Denis Mukwege.jpg" alt="Denis Mukwege">
+      <div class="gi-info"><h4>Denis Mukwege</h4><p>Hôpital de Panzi</p><span class="gtag tg">Général</span></div>
+    </div>
+  </div>
+
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<footer>
+  <p class="fb">Le Jardin des Souvenirs</p>
+  <p>Lycée de Marseilleveyre · Enseignement Moral et Civique<br>
+  <a href="index.html">Accueil</a> · <a href="genocides.html">Les génocides</a> · <a href="actuels.html">Génocides actuels</a> · <a href="apropos.html">À propos</a></p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
+  document.querySelectorAll('.has-dropdown .dropdown-toggle').forEach(a => {
+    a.addEventListener('click', e => { if (window.innerWidth <= 900) { e.preventDefault(); a.closest('.has-dropdown').classList.toggle('mob-open'); } });
+  });
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#gallery > *').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.category === cat) ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.gi').forEach(item => {
+    item.addEventListener('click', () => {
+      document.getElementById('lb-img').src = item.querySelector('img').src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+</script>
+</body>
+</html>

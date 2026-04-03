@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — Le Jardin des Souvenirs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981; --primary-dark: #059669; --primary-light: #34d399;
+      --primary-glow: rgba(16,185,129,0.15); --sidebar-bg: #1e293b;
+      --bg: #f0f9f6; --bg-card: #ffffff; --bg-section: #e4f4ed;
+      --text: #0f1c18; --text-soft: #334e44; --muted: #6b8f80;
+      --shadow: 0 4px 20px rgba(5,150,105,0.08); --shadow-lg: 0 12px 40px rgba(5,150,105,0.14);
+      --radius: 12px; --radius-lg: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: var(--sidebar-bg); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; box-shadow: 0 2px 20px rgba(0,0,0,0.25); border-bottom: 2px solid var(--primary-dark); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--primary-light); text-decoration: none; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { color: #e2e8f0; text-decoration: none; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; transition: all 0.2s; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .nav-links > li > a:hover, .nav-links > li > a.active { color: var(--primary-light); background: var(--primary-glow); }
+    .arrow { font-size: 10px; opacity: 0.6; transition: transform 0.25s; display: inline-block; }
+    .has-dropdown:hover .arrow { transform: rotate(180deg); }
+    .dropdown { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: var(--sidebar-bg); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius); padding: 6px; min-width: 220px; box-shadow: 0 16px 40px rgba(0,0,0,0.45); z-index: 300; animation: dropIn 0.18s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .has-dropdown:hover .dropdown { display: block; }
+    .dropdown li { list-style: none; }
+    .dropdown a { display: block; padding: 10px 14px; color: rgba(226,232,240,0.75); text-decoration: none; font-size: 13.5px; border-radius: 8px; transition: all 0.15s; }
+    .dropdown a:hover { background: var(--primary-glow); color: var(--primary-light); transform: translateX(3px); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 36px; height: 36px; gap: 5px; background: none; border: none; cursor: pointer; border-radius: 8px; padding: 6px; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: #e2e8f0; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    footer { background: var(--sidebar-bg); color: rgba(226,232,240,0.45); padding: 56px 48px; text-align: center; border-top: 2px solid var(--primary-dark); }
+    footer .fb { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--primary-light); margin-bottom: 10px; }
+    footer p { font-size: 13.5px; line-height: 1.8; }
+    footer a { color: var(--primary-light); text-decoration: none; }
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--sidebar-bg); flex-direction: column; align-items: stretch; padding: 16px 16px 24px; border-top: 1px solid rgba(16,185,129,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); gap: 4px; max-height: calc(100vh - 64px); overflow-y: auto; z-index: 199; }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a { padding: 12px 16px; font-size: 15px; }
+      .dropdown { display: none !important; position: static; box-shadow: none; border: none; background: rgba(16,185,129,0.05); border-radius: 8px; margin: 4px 0 4px 8px; animation: none; }
+      .has-dropdown.mob-open .dropdown { display: block !important; }
+    }
+
+    .page-hero { padding: 130px 48px 72px; background: linear-gradient(135deg, #0a2a18, #0f3320 40%, var(--sidebar-bg)); text-align: center; }
+    .page-hero .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--primary-light); margin-bottom: 18px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 72px); font-weight: 300; color: #e8f5f0; line-height: 1.1; }
+    .page-hero h1 em { font-style: italic; color: var(--primary-light); }
+    .page-hero p { color: rgba(232,245,240,0.55); font-size: 17px; font-weight: 300; margin-top: 18px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 64px 40px; }
+
+    .card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow); margin-bottom: 20px; border-left: 4px solid var(--primary); }
+    .card h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--bg-section); color: var(--primary-dark); }
+    .card p { font-size: 15.5px; color: var(--text-soft); font-weight: 300; margin-bottom: 16px; line-height: 1.85; }
+    .card p:last-child { margin-bottom: 0; }
+    .card strong { color: var(--text); font-weight: 500; }
+    .card a { color: var(--primary-dark); text-decoration: none; font-weight: 500; }
+    .card a:hover { color: var(--primary); }
+
+    .school-hero { background: var(--sidebar-bg); border-radius: var(--radius-lg); padding: 48px; color: #e2e8f0; text-align: center; margin-bottom: 20px; border-left: 4px solid var(--primary); }
+    .school-hero .logo { font-size: 56px; margin-bottom: 18px; }
+    .school-hero h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--primary-light); margin-bottom: 6px; }
+    .school-hero .sub { font-size: 13.5px; color: rgba(226,232,240,0.45); margin-bottom: 20px; }
+    .school-hero p { font-size: 15px; color: rgba(226,232,240,0.6); font-weight: 300; max-width: 580px; margin: 0 auto; line-height: 1.8; }
+
+    .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .obj { background: var(--bg-section); border-radius: var(--radius); padding: 22px; }
+    .obj-icon { font-size: 26px; margin-bottom: 10px; }
+    .obj h3 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; margin-bottom: 6px; color: var(--primary-dark); }
+    .obj p { font-size: 13.5px; color: var(--text-soft); font-weight: 300; margin: 0; }
+
+    @media (max-width: 900px) { main { padding: 40px 20px; } .page-hero { padding: 110px 24px 56px; } .obj-grid { grid-template-columns: 1fr; } .card { padding: 28px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🌿 Le Jardin des Souvenirs</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li class="has-dropdown">
+      <a href="genocides.html" class="dropdown-toggle">Les génocides <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="genocides.html">Tous les genocides</a></li>
+        <li><a href="genocides.html#armenian">Genocide armenien</a></li>
+        <li><a href="genocides.html#shoah">La Shoah</a></li>
+        <li><a href="genocides.html#herero">Herero et Namas</a></li>
+      </ul>
+    </li>
+    <li><a href="travaux.html">Travaux des élèves</a></li>
+    <li class="has-dropdown">
+      <a href="actuels.html" class="dropdown-toggle">Génocides actuels <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="actuels.html#darfour">Darfour</a></li>
+        <li><a href="actuels.html#ouighours">Ouïghours</a></li>
+        <li><a href="actuels.html#rohingyas">Rohingyas</a></li>
+        <li><a href="actuels.html#yezidis">Yézidis</a></li>
+      </ul>
+    </li>
+    <li><a href="apropos.html" class="active">À propos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Lycée de Marseilleveyre</p>
+  <h1>À propos<br>du <em>projet</em></h1>
+  <p>Qui sommes-nous et quels sont les objectifs pédagogiques du Jardin des Souvenirs ?</p>
+</div>
+
+<main>
+
+  <div class="school-hero">
+    <div class="logo"></div>
+    <h2>Lycée de Marseilleveyre</h2>
+    <div class="sub">Marseille, France · Enseignement Moral et Civique</div>
+    <p>Ce projet est porté par les élèves et les enseignants du lycée de Marseilleveyre dans le cadre des cours d'Enseignement Moral et Civique, unis par un engagement commun pour la mémoire et la citoyenneté.</p>
+  </div>
+
+  <div class="card">
+    <h2>Le projet du Jardin des Souvenirs</h2>
+    <p>Le <strong>Jardin des Souvenirs des Génocides de Marseilleveyre</strong> est un projet pédagogique et mémoriel né de la volonté des élèves et de leurs enseignants de créer un espace de recueillement et de transmission au sein du lycée.</p>
+    <p>L'idée est de concevoir un jardin symbolique dans l'enceinte du lycée, où chaque espace végétal représente un génocide de l'Histoire. Ce lieu permet aux élèves, aux enseignants et aux visiteurs de se recueillir, de réfléchir et d'en apprendre davantage sur ces pages sombres de l'humanité.</p>
+    <p>Le site internet que vous consultez est le prolongement numérique de ce jardin physique. Il rassemble les recherches menées par les élèves, leurs créations artistiques et des ressources pédagogiques sur les génocides.</p>
+
+    <div class="obj-grid">
+      <div class="obj"><div class="obj-icon"></div><h3>Eduquer</h3><p>Approfondir les connaissances historiques sur les génocides à travers un travail de recherche rigoureux.</p></div>
+      <div class="obj"><div class="obj-icon"></div><h3>Memoriser</h3><p>Créer un espace physique et numérique de mémoire dédié aux victimes des génocides.</p></div>
+      <div class="obj"><div class="obj-icon"></div><h3>Sensibiliser</h3><p>Développer l'empathie et la conscience citoyenne pour prévenir toute discrimination.</p></div>
+      <div class="obj"><div class="obj-icon"></div><h3>Creer</h3><p>Mobiliser la créativité des élèves pour exprimer des messages mémoriels forts à travers des affiches.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Les génocides étudiés</h2>
+    <p>Dans le cadre de ce projet, les élèves ont mené des recherches approfondies sur trois génocides majeurs de l'Histoire :</p>
+    <p><strong>Le génocide arménien (1915–1918)</strong> — perpétré par l'Empire ottoman contre la population arménienne chrétienne.</p>
+    <p><strong>La Shoah (1941–1945)</strong> — l'extermination systématique de six millions de Juifs d'Europe par le régime nazi.</p>
+    <p><strong>Le génocide des Herero et des Namas (1904–1908)</strong> — considéré comme le premier génocide du XXe siècle, perpétré par l'Allemagne coloniale en Namibie.</p>
+    <p>Ces travaux sont consultables dans la section <a href="genocides.html">Les génocides de l'Histoire</a>. Les affiches créées par les élèves sont présentées dans la section <a href="travaux.html">Travaux des élèves</a>.</p>
+  </div>
+
+</main>
+
+<footer>
+  <p class="fb">🌿 Le Jardin des Souvenirs</p>
+  <p>Lycée de Marseilleveyre · Enseignement Moral et Civique<br>
+  <a href="index.html">Accueil</a> · <a href="genocides.html">Les génocides</a> · <a href="travaux.html">Travaux des élèves</a> · <a href="actuels.html">Génocides actuels</a></p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
+  document.querySelectorAll('.has-dropdown .dropdown-toggle').forEach(a => {
+    a.addEventListener('click', e => { if (window.innerWidth <= 900) { e.preventDefault(); a.closest('.has-dropdown').classList.toggle('mob-open'); } });
+  });
+</script>
+</body>
+</html>

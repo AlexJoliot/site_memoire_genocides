@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Génocides actuels — Le Jardin des Souvenirs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981; --primary-dark: #059669; --primary-light: #34d399;
+      --primary-glow: rgba(16,185,129,0.15); --sidebar-bg: #1e293b;
+      --bg: #f0f9f6; --bg-card: #ffffff; --bg-section: #e4f4ed;
+      --text: #0f1c18; --text-soft: #334e44; --muted: #6b8f80;
+      --red: #c0392b; --amber: #d97706;
+      --shadow: 0 4px 20px rgba(5,150,105,0.08); --shadow-lg: 0 12px 40px rgba(5,150,105,0.14);
+      --radius: 12px; --radius-lg: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: var(--sidebar-bg); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; box-shadow: 0 2px 20px rgba(0,0,0,0.25); border-bottom: 2px solid var(--primary-dark); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--primary-light); text-decoration: none; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { color: #e2e8f0; text-decoration: none; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; transition: all 0.2s; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .nav-links > li > a:hover, .nav-links > li > a.active { color: var(--primary-light); background: var(--primary-glow); }
+    .arrow { font-size: 10px; opacity: 0.6; transition: transform 0.25s; display: inline-block; }
+    .has-dropdown:hover .arrow { transform: rotate(180deg); }
+    .dropdown { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: var(--sidebar-bg); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius); padding: 6px; min-width: 220px; box-shadow: 0 16px 40px rgba(0,0,0,0.45); z-index: 300; animation: dropIn 0.18s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .has-dropdown:hover .dropdown { display: block; }
+    .dropdown li { list-style: none; }
+    .dropdown a { display: block; padding: 10px 14px; color: rgba(226,232,240,0.75); text-decoration: none; font-size: 13.5px; border-radius: 8px; transition: all 0.15s; }
+    .dropdown a:hover { background: var(--primary-glow); color: var(--primary-light); transform: translateX(3px); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 36px; height: 36px; gap: 5px; background: none; border: none; cursor: pointer; border-radius: 8px; padding: 6px; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: #e2e8f0; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    footer { background: var(--sidebar-bg); color: rgba(226,232,240,0.45); padding: 56px 48px; text-align: center; border-top: 2px solid var(--primary-dark); }
+    footer .fb { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--primary-light); margin-bottom: 10px; }
+    footer p { font-size: 13.5px; line-height: 1.8; }
+    footer a { color: var(--primary-light); text-decoration: none; }
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--sidebar-bg); flex-direction: column; align-items: stretch; padding: 16px 16px 24px; border-top: 1px solid rgba(16,185,129,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); gap: 4px; max-height: calc(100vh - 64px); overflow-y: auto; z-index: 199; }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a { padding: 12px 16px; font-size: 15px; }
+      .dropdown { display: none !important; position: static; box-shadow: none; border: none; background: rgba(16,185,129,0.05); border-radius: 8px; margin: 4px 0 4px 8px; animation: none; }
+      .has-dropdown.mob-open .dropdown { display: block !important; }
+    }
+
+    .page-hero { padding: 130px 48px 72px; background: linear-gradient(135deg, #1f0a0a, #2a1010 40%, var(--sidebar-bg)); text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 80%, rgba(192,57,43,0.18) 0%, transparent 55%); }
+    .page-hero .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #f08070; margin-bottom: 18px; position: relative; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 72px); font-weight: 300; color: #f5eeec; line-height: 1.1; position: relative; }
+    .page-hero h1 em { font-style: italic; color: #f08070; }
+    .page-hero p { color: rgba(245,238,236,0.5); font-size: 17px; font-weight: 300; margin-top: 18px; max-width: 560px; margin-left: auto; margin-right: auto; position: relative; }
+
+    .disclaimer { background: rgba(192,57,43,0.08); border-left: 3px solid var(--red); padding: 18px 40px; }
+    .disclaimer p { font-size: 13.5px; color: var(--text-soft); font-style: italic; max-width: 900px; margin: 0 auto; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 64px 40px; }
+
+    .intro-box { background: var(--sidebar-bg); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .intro-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--primary-light); margin-bottom: 14px; font-weight: 400; }
+    .intro-box p { font-size: 14.5px; color: rgba(226,232,240,0.6); font-weight: 300; line-height: 1.8; margin-bottom: 10px; }
+    .warn-list { list-style: none; }
+    .warn-list li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; color: rgba(226,232,240,0.55); font-weight: 300; display: flex; gap: 10px; align-items: flex-start; }
+    .warn-list li::before { content: '⚠'; flex-shrink: 0; font-size: 13px; }
+
+    .crises { display: grid; gap: 20px; }
+
+    .crisis { background: var(--bg-card); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s; display: grid; grid-template-columns: 6px 1fr; scroll-margin-top: 84px; }
+    .crisis:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .crisis-stripe-red { background: var(--red); }
+    .crisis-stripe-amber { background: var(--amber); }
+    .crisis-stripe-green { background: var(--primary-dark); }
+
+    .crisis-body { padding: 30px; }
+    .crisis-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    .crisis-loc { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+    .crisis-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; line-height: 1.2; }
+    .badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 16px; font-size: 11.5px; font-weight: 500; }
+    .b-red { background: #fdecea; color: var(--red); }
+    .b-amber { background: #fff4e0; color: var(--amber); }
+    .b-green { background: var(--bg-section); color: var(--primary-dark); }
+
+    .crisis-desc { font-size: 15px; color: var(--text-soft); font-weight: 300; line-height: 1.8; margin-bottom: 16px; }
+    .crisis-facts { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--bg-section); }
+    .fact { display: flex; flex-direction: column; }
+    .fv { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--text); }
+    .fl { font-size: 11.5px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+
+    .action-box { background: var(--bg-section); border-radius: var(--radius-lg); padding: 36px; text-align: center; margin-top: 48px; }
+    .action-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--primary-dark); margin-bottom: 10px; }
+    .action-box p { font-size: 15px; color: var(--text-soft); font-weight: 300; max-width: 560px; margin: 0 auto; }
+
+    @media (max-width: 900px) {
+      main { padding: 40px 20px; }
+      .page-hero { padding: 110px 24px 56px; }
+      .intro-box { grid-template-columns: 1fr; }
+      .disclaimer { padding: 16px 20px; }
+      .crisis-head { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🌿 Le Jardin des Souvenirs</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li class="has-dropdown">
+      <a href="genocides.html" class="dropdown-toggle">Les génocides <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="genocides.html">Tous les genocides</a></li>
+        <li><a href="genocides.html#armenian">Genocide armenien</a></li>
+        <li><a href="genocides.html#shoah">La Shoah</a></li>
+        <li><a href="genocides.html#herero">Herero et Namas</a></li>
+      </ul>
+    </li>
+    <li><a href="travaux.html">Travaux des élèves</a></li>
+    <li class="has-dropdown">
+      <a href="actuels.html" class="active dropdown-toggle">Génocides actuels <span class="arrow">▾</span></a>
+      <ul class="dropdown">
+        <li><a href="#darfour">Darfour</a></li>
+        <li><a href="#ouighours">Ouïghours</a></li>
+        <li><a href="#rohingyas">Rohingyas</a></li>
+        <li><a href="#yezidis">Yézidis</a></li>
+      </ul>
+    </li>
+    <li><a href="apropos.html">À propos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <p class="eyebrow">Crises humanitaires · Monde</p>
+  <h1>Génocides<br><em>actuels</em></h1>
+  <p>Un regard sur les crises humanitaires graves et les atrocités de masse en cours ou récentes dans le monde.</p>
+</div>
+
+<div class="disclaimer">
+  <p><strong>Note :</strong> La qualification juridique de « génocide » est un acte formel encadré par le droit international. Certaines des situations présentées font l'objet de débats entre experts et institutions. Cette page vise à informer et sensibiliser.</p>
+</div>
+
+<main>
+
+  <div class="intro-box">
+    <div>
+      <h2>Pourquoi parler des génocides actuels ?</h2>
+      <p>Étudier les génocides du passé ne suffit pas. Pour honorer la mémoire des victimes, il faut aussi être capable de reconnaître les signes précurseurs dans le présent.</p>
+      <p>Des chercheurs spécialisés ont identifié dix étapes menant à ces crimes : classification, symbolisation, discrimination, déshumanisation, organisation, polarisation, préparation, persécution, extermination et déni.</p>
+    </div>
+    <div>
+      <h2>Des situations préoccupantes</h2>
+      <ul class="warn-list">
+        <li>Des minorités ethniques et religieuses sont persécutées massivement dans plusieurs pays</li>
+        <li>Des populations civiles sont délibérément ciblées dans des conflits armés</li>
+        <li>Des crimes contre l'humanité sont documentés par des organisations internationales</li>
+        <li>Des procédures juridiques sont en cours devant des tribunaux internationaux</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="crises">
+
+    <div class="crisis" id="darfour">
+      <div class="crisis-stripe-red"></div>
+      <div class="crisis-body">
+        <div class="crisis-head">
+          <div><div class="crisis-loc">Soudan · 2003 — présent</div><h2 class="crisis-title">Le Darfour</h2></div>
+          <div class="badges"><span class="badge b-red">Reconnu génocide (États-Unis)</span><span class="badge b-amber">Conflit en cours</span></div>
+        </div>
+        <p class="crisis-desc">Depuis 2003, la région du Darfour, à l'ouest du Soudan, est le théâtre d'une violence extrême. Les milices Janjawid, soutenues par le gouvernement soudanais, ont mené des campagnes de massacres, de viols, de destructions de villages et de déplacements forcés contre les populations noires africaines.</p>
+        <p class="crisis-desc">En 2004, les États-Unis ont officiellement qualifié ces événements de génocide. La Cour pénale internationale a émis des mandats d'arrêt contre l'ancien président Omar el-Béchir pour génocide et crimes contre l'humanité. La situation humanitaire reste dramatique, aggravée par la reprise des conflits depuis 2023.</p>
+        <div class="crisis-facts">
+          <div class="fact"><div class="fv">300 000+</div><div class="fl">Victimes estimées</div></div>
+          <div class="fact"><div class="fv">2,5 millions</div><div class="fl">Personnes déplacées</div></div>
+          <div class="fact"><div class="fv">Depuis 2003</div><div class="fl">Début du conflit</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crisis" id="ouighours">
+      <div class="crisis-stripe-amber"></div>
+      <div class="crisis-body">
+        <div class="crisis-head">
+          <div><div class="crisis-loc">Chine — Xinjiang · 2017 — présent</div><h2 class="crisis-title">Les Ouïghours du Xinjiang</h2></div>
+          <div class="badges"><span class="badge b-amber">Qualification disputée</span><span class="badge b-amber">Situation en cours</span></div>
+        </div>
+        <p class="crisis-desc">Depuis 2017, le gouvernement chinois soumet la minorité musulmane ouïghoure à un régime de surveillance et de répression massives. Des rapports de nombreuses organisations de droits humains documentent l'internement de plus d'un million de personnes dans des « camps de rééducation », des stérilisations forcées, la destruction de mosquées, ainsi que des persécutions culturelles et religieuses systématiques.</p>
+        <p class="crisis-desc">Plusieurs pays (États-Unis, Canada, Royaume-Uni, Pays-Bas) ont officiellement reconnu ces actes comme un génocide ou des crimes contre l'humanité. La Chine rejette ces accusations, qualifiant ces structures de centres de formation professionnelle.</p>
+        <div class="crisis-facts">
+          <div class="fact"><div class="fv">1 million+</div><div class="fl">Personnes internées (estimations)</div></div>
+          <div class="fact"><div class="fv">~12 millions</div><div class="fl">Ouïghours au Xinjiang</div></div>
+          <div class="fact"><div class="fv">Depuis 2017</div><div class="fl">Intensification des persécutions</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crisis" id="rohingyas">
+      <div class="crisis-stripe-red"></div>
+      <div class="crisis-body">
+        <div class="crisis-head">
+          <div><div class="crisis-loc">Myanmar (Birmanie) · 2016 — présent</div><h2 class="crisis-title">Les Rohingyas</h2></div>
+          <div class="badges"><span class="badge b-red">ONU : actes génocidaires</span><span class="badge b-amber">Crise en cours</span></div>
+        </div>
+        <p class="crisis-desc">Les Rohingyas sont une minorité musulmane apatride vivant dans l'État de Rakhine, au Myanmar. En 2017, une campagne militaire d'une extrême brutalité a forcé plus de 700 000 Rohingyas à fuir vers le Bangladesh voisin. Des enquêteurs des Nations Unies ont documenté des massacres, des violences sexuelles et des incendies de villages, qualifiant ces actes d'intentions génocidaires.</p>
+        <p class="crisis-desc">En 2020, la Cour internationale de Justice a ordonné au Myanmar de prendre des mesures pour protéger les Rohingyas. Des millions de réfugiés vivent encore dans des camps surpeuplés au Bangladesh dans des conditions précaires.</p>
+        <div class="crisis-facts">
+          <div class="fact"><div class="fv">700 000+</div><div class="fl">Réfugiés fuyant en 2017</div></div>
+          <div class="fact"><div class="fv">10 000+</div><div class="fl">Tués lors de la campagne 2017</div></div>
+          <div class="fact"><div class="fv">CIJ 2020</div><div class="fl">Saisine de la Cour internationale</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crisis" id="yezidis">
+      <div class="crisis-stripe-green"></div>
+      <div class="crisis-body">
+        <div class="crisis-head">
+          <div><div class="crisis-loc">Irak — Syrie · 2014 — 2019</div><h2 class="crisis-title">Le génocide des Yézidis par Daech</h2></div>
+          <div class="badges"><span class="badge b-red">Reconnu génocide (ONU, UE)</span><span class="badge b-green">Daech défait — séquelles durables</span></div>
+        </div>
+        <p class="crisis-desc">En août 2014, l'organisation terroriste Daech a lancé une offensive génocidaire contre la minorité yézidie dans la région de Sinjar, en Irak. Les Yézidis, adeptes d'une religion millénaire, ont été victimes de massacres de masse, d'esclavage sexuel systématique, de déplacements forcés et de destructions de leur patrimoine culturel.</p>
+        <p class="crisis-desc">L'ONU, l'Union européenne et de nombreux gouvernements ont officiellement reconnu ces actes comme un génocide. Des milliers de femmes et de filles sont encore portées disparues. La reconstruction de la communauté yézidie, dont une grande partie est réfugiée en Allemagne, reste un défi immense.</p>
+        <div class="crisis-facts">
+          <div class="fact"><div class="fv">5 000+</div><div class="fl">Hommes et garçons tués</div></div>
+          <div class="fact"><div class="fv">7 000+</div><div class="fl">Femmes réduites en esclavage</div></div>
+          <div class="fact"><div class="fv">400 000</div><div class="fl">Yézidis déplacés</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="action-box">
+    <h3>Agir et s'informer</h3>
+    <p>Des organisations comme <strong>Reporters sans frontières</strong>, <strong>Human Rights Watch</strong>, <strong>Amnesty International</strong> et la <strong>Croix-Rouge</strong> documentent et combattent ces crises. S'informer, c'est déjà s'engager.</p>
+  </div>
+
+</main>
+
+<footer>
+  <p class="fb">🌿 Le Jardin des Souvenirs</p>
+  <p>Lycée de Marseilleveyre · Enseignement Moral et Civique<br>
+  <a href="index.html">Accueil</a> · <a href="genocides.html">Les génocides</a> · <a href="travaux.html">Travaux des élèves</a> · <a href="apropos.html">À propos</a></p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
+  document.querySelectorAll('.has-dropdown .dropdown-toggle').forEach(a => {
+    a.addEventListener('click', e => { if (window.innerWidth <= 900) { e.preventDefault(); a.closest('.has-dropdown').classList.toggle('mob-open'); } });
+  });
+</script>
+</body>
+</html>
